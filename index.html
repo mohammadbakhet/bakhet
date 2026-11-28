@@ -1,949 +1,268 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Mohammad Bakhet | Growth Marketing Lead</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
-<style>
-/* ─── CSS VARIABLES ───────────────────────────────── */
-:root{
-  --bg:#07071a;
-  --bg2:#0d0d2b;
-  --indigo:#4f46e5;
-  --pink:#ec4899;
-  --cyan:#06b6d4;
-  --amber:#f59e0b;
-  --text:#e2e8f0;
-  --muted:#94a3b8;
-  --card:#111132;
-  --border:rgba(255,255,255,0.07);
-  --glow-indigo:0 0 30px rgba(79,70,229,0.4);
-  --glow-pink:0 0 30px rgba(236,72,153,0.4);
-  --glow-cyan:0 0 30px rgba(6,182,212,0.4);
-}
-
-/* ─── RESET & BASE ────────────────────────────────── */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--indigo) var(--bg2);}
-::-webkit-scrollbar{width:6px;}
-::-webkit-scrollbar-track{background:var(--bg2);}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--indigo),var(--pink));border-radius:3px;}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  line-height:1.6;
-  overflow-x:hidden;
-  cursor:none;
-}
-a{color:inherit;text-decoration:none;}
-
-/* ─── NOISE OVERLAY ───────────────────────────────── */
-body::after{
-  content:'';
-  position:fixed;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events:none;z-index:9999;opacity:.5;
-}
-
-/* ─── CURSOR ──────────────────────────────────────── */
-#cursor-dot{
-  position:fixed;width:8px;height:8px;
-  background:var(--cyan);
-  border-radius:50%;
-  pointer-events:none;z-index:10000;
-  transform:translate(-50%,-50%);
-  transition:transform .1s,background .3s;
-  box-shadow:0 0 12px var(--cyan),0 0 24px var(--cyan);
-}
-#cursor-ring{
-  position:fixed;width:36px;height:36px;
-  border:1.5px solid rgba(6,182,212,0.6);
-  border-radius:50%;
-  pointer-events:none;z-index:10000;
-  transform:translate(-50%,-50%);
-  transition:transform .18s ease,width .3s,height .3s,border-color .3s;
-}
-
-/* ─── LOADER ──────────────────────────────────────── */
-#loader{
-  position:fixed;inset:0;
-  background:var(--bg);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  z-index:9998;
-  transition:opacity .7s ease,visibility .7s;
-}
-#loader.hidden{opacity:0;visibility:hidden;}
-.loader-initials{
-  font-family:'Syne',sans-serif;
-  font-size:5rem;font-weight:800;
-  background:linear-gradient(135deg,var(--indigo),var(--pink),var(--cyan),var(--amber));
-  background-size:300% 300%;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  animation:gradShift 2s linear infinite;
-}
-.loader-bar-wrap{width:200px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:2rem;overflow:hidden;}
-.loader-bar{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--indigo),var(--pink),var(--cyan));animation:loadBar 2s ease forwards;}
-@keyframes loadBar{to{width:100%;}}
-@keyframes gradShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-
-/* ─── PARTICLE CANVAS ─────────────────────────────── */
-#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
-
-/* ─── NAVBAR ──────────────────────────────────────── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:1rem 2rem;
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(7,7,26,0.6);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  transform:translateY(-100%);
-  animation:slideDown .8s .5s forwards;
-}
-@keyframes slideDown{to{transform:translateY(0);}}
-.nav-logo{
-  font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;
-  background:linear-gradient(90deg,var(--cyan),var(--pink));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{
-  font-size:.85rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
-  color:var(--muted);position:relative;padding-bottom:4px;
-  transition:color .3s;
-}
-.nav-links a::after{
-  content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;
-  background:linear-gradient(90deg,var(--cyan),var(--pink));
-  transition:width .3s;
-}
-.nav-links a:hover{color:var(--text);}
-.nav-links a:hover::after{width:100%;}
-.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
-.nav-toggle span{width:24px;height:2px;background:var(--text);transition:.3s;}
-
-/* ─── SECTIONS COMMON ─────────────────────────────── */
-section{position:relative;z-index:1;padding:6rem 2rem;}
-.container{max-width:1100px;margin:0 auto;}
-.section-label{
-  display:inline-block;
-  font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--cyan);border:1px solid rgba(6,182,212,0.3);
-  padding:.3rem .8rem;border-radius:20px;margin-bottom:1rem;
-}
-.section-title{
-  font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;
-  line-height:1.1;margin-bottom:1rem;
-}
-
-/* ─── REVEAL ANIMATIONS ───────────────────────────── */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
-.reveal.active{opacity:1;transform:none;}
-.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .7s ease,transform .7s ease;}
-.reveal-left.active{opacity:1;transform:none;}
-.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .7s ease,transform .7s ease;}
-.reveal-right.active{opacity:1;transform:none;}
-
-/* ─── HERO ────────────────────────────────────────── */
-#hero{
-  min-height:100vh;
-  display:flex;align-items:center;
-  padding-top:100px;
-}
-.hero-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
-}
-.availability-tag{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.3);
-  color:var(--cyan);padding:.4rem 1rem;border-radius:20px;
-  font-size:.8rem;font-weight:500;margin-bottom:1.5rem;
-}
-.availability-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;animation:pulse-dot 1.5s infinite;}
-@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(6,182,212,0.6);}50%{box-shadow:0 0 0 6px rgba(6,182,212,0);}}
-.hero-name{
-  font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:800;
-  line-height:1.05;
-  background:linear-gradient(135deg,#fff 20%,var(--pink) 50%,var(--cyan) 80%,#fff);
-  background-size:300% 300%;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  animation:shimmer 4s linear infinite;
-}
-@keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:300% 50%;}}
-.hero-sub{color:var(--muted);font-size:1.1rem;margin:1rem 0 2rem;}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
-.btn-primary{
-  padding:.75rem 1.8rem;border-radius:8px;font-weight:600;font-size:.9rem;
-  background:linear-gradient(135deg,var(--indigo),var(--pink));
-  color:#fff;border:none;cursor:none;
-  box-shadow:var(--glow-indigo);
-  transition:transform .2s,box-shadow .2s;
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--glow-pink);}
-.btn-outline{
-  padding:.75rem 1.8rem;border-radius:8px;font-weight:600;font-size:.9rem;
-  background:transparent;color:var(--text);
-  border:1px solid rgba(255,255,255,0.2);cursor:none;
-  transition:border-color .3s,transform .2s;
-}
-.btn-outline:hover{border-color:var(--cyan);transform:translateY(-2px);}
-
-/* ─── HERO 3D CARD ─────────────────────────────────── */
-.hero-card-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
-.card-glow{
-  position:absolute;width:250px;height:250px;border-radius:50%;
-  background:radial-gradient(circle,rgba(79,70,229,0.4),transparent 70%);
-  filter:blur(40px);animation:floatCard 4s ease-in-out infinite;
-}
-.hero-3d-card{
-  position:relative;z-index:1;
-  background:linear-gradient(135deg,rgba(79,70,229,0.15),rgba(236,72,153,0.1));
-  border:1px solid rgba(255,255,255,0.1);
-  border-radius:24px;padding:2.5rem;width:280px;
-  backdrop-filter:blur(10px);
-  box-shadow:0 25px 60px rgba(0,0,0,0.4),var(--glow-indigo);
-  animation:floatCard 4s ease-in-out infinite;
-}
-@keyframes floatCard{0%,100%{transform:translateY(0) rotateY(0deg);}50%{transform:translateY(-12px) rotateY(4deg);}}
-.card-initials{
-  font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;
-  background:linear-gradient(135deg,var(--indigo),var(--pink),var(--cyan));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  margin-bottom:.5rem;
-}
-.card-role{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;}
-.card-stats{display:flex;flex-direction:column;gap:.75rem;}
-.card-stat{display:flex;align-items:center;gap:.75rem;}
-.stat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-.stat-dot.indigo{background:var(--indigo);}
-.stat-dot.pink{background:var(--pink);}
-.stat-dot.cyan{background:var(--cyan);}
-.stat-text{font-size:.82rem;color:var(--text);}
-.spin-ring{
-  position:absolute;
-  width:320px;height:320px;border-radius:50%;
-  border:2px dashed rgba(79,70,229,0.4);
-  top:50%;left:50%;transform:translate(-50%,-50%);
-  animation:spinRing 12s linear infinite;
-}
-@keyframes spinRing{to{transform:translate(-50%,-50%) rotate(360deg);}}
-
-/* ─── SKILLS ──────────────────────────────────────── */
-#skills{background:var(--bg2);}
-.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;}
-.skill-item{margin-bottom:1.5rem;}
-.skill-meta{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.85rem;}
-.skill-name{font-weight:500;}
-.skill-pct{color:var(--cyan);font-weight:600;}
-.skill-bar{height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;}
-.skill-fill{
-  height:100%;width:0;border-radius:3px;
-  background:linear-gradient(90deg,var(--indigo),var(--pink));
-  position:relative;
-  transition:width 1.2s cubic-bezier(.4,0,.2,1);
-}
-.skill-fill.animated::after{
-  content:'';position:absolute;top:0;right:0;width:60px;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);
-  animation:shimmerBar .8s ease forwards;
-}
-@keyframes shimmerBar{0%{right:100%;}100%{right:-60px;}}
-.chips-cloud{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:3rem;}
-.chip{
-  padding:.4rem 1rem;border-radius:20px;font-size:.78rem;font-weight:500;
-  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
-  color:var(--muted);transition:transform .25s,color .25s,border-color .25s,box-shadow .25s;
-  cursor:default;
-}
-.chip:hover{
-  transform:translateY(-4px);
-  color:var(--text);border-color:var(--cyan);
-  box-shadow:0 4px 15px rgba(6,182,212,0.2);
-}
-
-/* ─── EXPERIENCE ──────────────────────────────────── */
-.timeline{position:relative;margin-top:3rem;}
-.timeline::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
-  background:linear-gradient(var(--indigo),var(--pink),var(--cyan));
-}
-.timeline-item{
-  position:relative;padding-left:2.5rem;margin-bottom:2.5rem;
-}
-.timeline-item::before{
-  content:'';position:absolute;left:-5px;top:8px;
-  width:12px;height:12px;border-radius:50%;
-  background:linear-gradient(135deg,var(--indigo),var(--pink));
-  border:2px solid var(--bg);
-}
-.timeline-card{
-  background:var(--card);border:1px solid var(--border);border-radius:16px;
-  padding:1.5rem 1.75rem;
-  transition:transform .3s,box-shadow .3s;
-}
-.timeline-card:hover{
-  transform:translateX(6px);
-  box-shadow:0 0 30px rgba(79,70,229,0.15);
-}
-.job-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;}
-.job-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;}
-.job-date{font-size:.78rem;color:var(--amber);font-weight:500;background:rgba(245,158,11,0.1);padding:.2rem .6rem;border-radius:6px;}
-.job-company{color:var(--muted);font-size:.85rem;margin-bottom:.75rem;}
-.job-desc{font-size:.88rem;color:var(--muted);line-height:1.7;}
-.badge-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem;}
-.badge{
-  font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:6px;
-}
-.badge.indigo{background:rgba(79,70,229,0.15);color:var(--indigo);border:1px solid rgba(79,70,229,0.3);}
-.badge.pink{background:rgba(236,72,153,0.15);color:var(--pink);border:1px solid rgba(236,72,153,0.3);}
-.badge.cyan{background:rgba(6,182,212,0.15);color:var(--cyan);border:1px solid rgba(6,182,212,0.3);}
-.badge.amber{background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.3);}
-
-/* ─── MARQUEE ─────────────────────────────────────── */
-.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.2rem 0;margin:3rem 0 0;}
-.marquee-track{display:flex;gap:3rem;width:max-content;animation:marquee 20s linear infinite;}
-.marquee-item{
-  display:flex;align-items:center;gap:.6rem;
-  font-size:.82rem;font-weight:500;color:var(--muted);white-space:nowrap;
-}
-.marquee-item span{color:var(--pink);}
-@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%)}}
-
-/* ─── PROJECTS ────────────────────────────────────── */
-#projects{background:var(--bg2);}
-.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
-.project-card{
-  background:var(--card);border:1px solid var(--border);border-radius:16px;
-  padding:1.75rem;position:relative;overflow:hidden;
-  transition:transform .3s,box-shadow .3s;
-}
-.project-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--indigo),var(--pink),var(--cyan));
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .4s ease;
-}
-.project-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.35);}
-.project-card:hover::before{transform:scaleX(1);}
-.project-emoji{font-size:2.2rem;margin-bottom:1rem;}
-.project-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;}
-.project-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
-.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
-.tag{font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:5px;
-  background:rgba(79,70,229,0.12);color:#a5b4fc;border:1px solid rgba(99,102,241,0.25);}
-
-/* ─── EDUCATION & LANGUAGES ───────────────────────── */
-.edu-lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
-.edu-card{
-  background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;
-  transition:box-shadow .3s;
-}
-.edu-card:hover{box-shadow:var(--glow-indigo);}
-.edu-icon{font-size:2rem;margin-bottom:.75rem;}
-.edu-degree{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.25rem;}
-.edu-inst{color:var(--muted);font-size:.85rem;}
-.lang-badges{display:flex;flex-direction:column;gap:.75rem;}
-.lang-badge{
-  display:flex;align-items:center;justify-content:space-between;
-  background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.75rem 1.25rem;
-}
-.lang-name{font-weight:600;font-size:.9rem;}
-.lang-level{font-size:.75rem;font-weight:600;padding:.2rem .7rem;border-radius:20px;}
-.lang-level.native{background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.3);}
-.lang-level.professional{background:rgba(6,182,212,0.15);color:var(--cyan);border:1px solid rgba(6,182,212,0.3);}
-
-/* ─── CONTACT ─────────────────────────────────────── */
-#contact{position:relative;}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem;}
-.contact-cards{display:flex;flex-direction:column;gap:1rem;}
-.contact-card{
-  display:flex;align-items:center;gap:1rem;
-  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.25rem;
-  transition:transform .3s,box-shadow .3s;
-}
-.contact-card:hover{transform:translateX(6px);box-shadow:var(--glow-cyan);}
-.contact-icon{
-  width:42px;height:42px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
-}
-.contact-icon.pink-bg{background:rgba(236,72,153,0.15);}
-.contact-icon.cyan-bg{background:rgba(6,182,212,0.15);}
-.contact-icon.amber-bg{background:rgba(245,158,11,0.15);}
-.contact-icon.indigo-bg{background:rgba(79,70,229,0.15);}
-.contact-label{font-size:.72rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em;}
-.contact-value{font-size:.9rem;font-weight:500;}
-.contact-avatar-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
-.ripple{
-  position:absolute;border-radius:50%;border:1.5px solid rgba(79,70,229,0.4);
-  animation:rippleOut 2.5s ease-out infinite;
-}
-.ripple:nth-child(1){width:120px;height:120px;animation-delay:0s;}
-.ripple:nth-child(2){width:180px;height:180px;animation-delay:.6s;}
-.ripple:nth-child(3){width:240px;height:240px;animation-delay:1.2s;}
-@keyframes rippleOut{0%{transform:scale(.8);opacity:.8;}100%{transform:scale(1.3);opacity:0;}}
-.avatar-circle{
-  width:110px;height:110px;border-radius:50%;
-  background:linear-gradient(135deg,var(--indigo),var(--pink));
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:#fff;
-  box-shadow:var(--glow-indigo);
-  position:relative;z-index:1;
-}
-
-/* ─── FOOTER ──────────────────────────────────────── */
-footer{
-  text-align:center;padding:2rem;
-  border-top:1px solid var(--border);
-  color:var(--muted);font-size:.82rem;
-  position:relative;z-index:1;
-}
-
-/* ─── RESPONSIVE ──────────────────────────────────── */
-@media(max-width:900px){
-  .hero-grid,.skills-grid,.projects-grid,.edu-lang-grid,.contact-grid{grid-template-columns:1fr;}
-  .hero-card-wrap{display:none;}
-  .projects-grid{grid-template-columns:1fr 1fr;}
-  .section-title{font-size:2rem;}
-}
-@media(max-width:600px){
-  .projects-grid{grid-template-columns:1fr;}
-  nav{padding:1rem;}
-  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;
-    background:rgba(7,7,26,.95);padding:1rem 2rem;gap:1rem;border-bottom:1px solid var(--border);}
-  .nav-links.open{display:flex;}
-  .nav-toggle{display:flex;}
-  section{padding:4rem 1rem;}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محمد بخيت | مستشار تسويق ونمو في مصر والخليج</title>
+<meta name="description" content="مستشار تسويق ونمو في مصر والخليج. بربط التسويق والمبيعات والعمليات في نظام نمو واحد، من جوه بزنس تجزئة حقيقي.">
+<meta name="author" content="Mohammad Bakhet">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="canonical" href="https://mohammadbakhet.com/">
+<link rel="alternate" hreflang="en" href="https://mohammadbakhet.com/en/">
+<link rel="alternate" hreflang="ar" href="https://mohammadbakhet.com/">
+<link rel="alternate" hreflang="x-default" href="https://mohammadbakhet.com/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Mohammad Bakhet">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="محمد بخيت | مستشار تسويق ونمو في مصر والخليج">
+<meta property="og:description" content="مستشار تسويق ونمو في مصر والخليج. بربط التسويق والمبيعات والعمليات في نظام نمو واحد، من جوه بزنس تجزئة حقيقي.">
+<meta property="og:image" content="https://mohammadbakhet.com/img/portrait-full.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="محمد بخيت">
+<meta property="og:url" content="https://mohammadbakhet.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محمد بخيت | مستشار تسويق ونمو في مصر والخليج">
+<meta name="twitter:description" content="مستشار تسويق ونمو في مصر والخليج. بربط التسويق والمبيعات والعمليات في نظام نمو واحد، من جوه بزنس تجزئة حقيقي.">
+<meta name="twitter:image" content="https://mohammadbakhet.com/img/portrait-full.jpg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mohammad Bakhet",
+  "jobTitle": "Growth Marketing Consultant & Growth Strategist",
+  "description": "Growth marketing consultant and growth strategist working inside a multi-branch retail business in Egypt and the UAE.",
+  "url": "https://mohammadbakhet.com/",
+  "image": "https://mohammadbakhet.com/img/portrait-full.jpg",
+  "worksFor": { "@type": "Organization", "name": "Miami Center" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Alexandria", "addressCountry": "EG" },
+  "knowsLanguage": ["ar", "en"],
+  "knowsAbout": ["Growth strategy", "Performance marketing", "E-commerce growth", "Marketing systems"]
+}</script>
 </head>
 <body>
-
-<!-- LOADER -->
-<div id="loader">
-  <div class="loader-initials">MB</div>
-  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
-</div>
-
-<!-- CURSOR -->
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-
-<!-- PARTICLE CANVAS -->
-<canvas id="particle-canvas"></canvas>
-
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">Mohammad Bakhet</a>
-  <ul class="nav-links" id="nav-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-toggle" id="nav-toggle">
-    <span></span><span></span><span></span>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mono">MB</span><span>محمد بخيت</span></a>
+  <div class="nav-right">
+    <input type="checkbox" id="navmenu" class="nav-check" aria-label="القائمة">
+    <label class="menu-btn" for="navmenu" aria-hidden="true"><span class="menu-open">القائمة</span><span class="menu-close">إغلاق</span></label>
+    <nav class="nav-links"><a href="work.html">الشغل</a><a href="index.html#services">الخدمات</a><a href="about.html">عنّي</a><a href="insights.html">مقالات</a><a class="lang" href="en/index.html">English</a><a class="btn panel-cta" data-track="book_call" href="index.html#contact">احجز مكالمة استراتيجية 20 دقيقة</a></nav>
+    <a class="btn" data-track="book_call" href="index.html#contact">احجز مكالمة</a>
   </div>
-</nav>
+</div></header>
 
-<!-- ══════════════════════════ HERO ══════════════════════════ -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="reveal">
-        <div class="availability-tag">
-          <span class="availability-dot"></span>
-          Available for opportunities
-        </div>
-        <h1 class="hero-name">Mohammad<br>Bakhet</h1>
-        <p class="hero-sub">Growth Marketing Lead &amp; Performance Marketing Director</p>
-        <div class="hero-btns">
-          <a href="#contact" class="btn-primary">Get In Touch</a>
-          <a href="#experience" class="btn-outline">View Experience</a>
-        </div>
-      </div>
-      <div class="hero-card-wrap reveal-right">
-        <div class="card-glow"></div>
-        <div class="spin-ring"></div>
-        <div class="hero-3d-card">
-          <div class="card-initials">MB</div>
-          <div class="card-role">Growth Marketing Lead</div>
-          <div class="card-stats">
-            <div class="card-stat">
-              <span class="stat-dot indigo"></span>
-              <span class="stat-text">60% YoY Revenue Growth</span>
-            </div>
-            <div class="card-stat">
-              <span class="stat-dot pink"></span>
-              <span class="stat-text">100M+ Monthly Reach</span>
-            </div>
-            <div class="card-stat">
-              <span class="stat-dot cyan"></span>
-              <span class="stat-text">8+ Years Experience</span>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="hero"><div class="wrap">
+  <div class="hero-main">
+    <div class="label">مستشار تسويق ونمو · مصر والخليج</div>
+    <h1>نمو التجزئة والتجارة الإلكترونية، <em>بالأوردرات</em>.</h1>
+    <p class="sub">معظم مشاكل النمو مش مشاكل تسويق. المشكلة بتحصل في المسافة بين التسويق والمبيعات والعمليات: عرض مش بيعدّي الهامش، وطلب فريق المبيعات مش لاحق عليه، ورقم بيطلع والبزنس مش بيتحرك.</p>
+    <p class="sub">أنا محمد بخيت. بدير تسويق سلسلة إلكترونيات بـ12 فرع في مصر بتعمل حوالي 1,500 أوردر في الشهر، وأنا مدير التسويق لبراند تجارة إلكترونية في السعودية وبشرف على عمليات التسويق فيه، بيشتغل بحوالي 1,200 أوردر في الشهر. وبنفس النظام ده ببني للبراندات اللي بستشيرها.</p>
+    <div class="cta-row"><a class="btn" data-track="book_call" href="https://wa.me/201282599523?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9%2020%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9.">احجز مكالمة استراتيجية 20 دقيقة</a><a class="btn ghost" href="#how">شوف بشتغل إزاي</a></div>
+  </div>
+  <figure class="hero-photo">
+    <picture><source type="image/webp" srcset="img/portrait-full-640.webp 640w, img/portrait-full-900.webp 900w" sizes="(max-width:900px) 92vw, 44vw"><img src="img/portrait-full.jpg" alt="محمد بخيت، مستشار تسويق ونمو في الإسكندرية" width="900" height="1350" fetchpriority="high" decoding="async"></picture>
+    <figcaption>محمد بخيت · الإسكندرية، مصر</figcaption>
+  </figure>
+</div></section>
+
+<div class="cred-band"><div class="wrap">
+  <div class="cred-head">
+    <img src="img/avatar.jpg" alt="محمد بخيت" width="88" height="88" loading="lazy" decoding="async">
+    <div>
+      <b>اتبنى جوه بزنس حقيقي. مش داشبوردات حملات.</b>
+      <span>مدير تسويق في ميامي سنتر، شركة تجزئة شغالة في مصر والإمارات.</span>
     </div>
   </div>
-</section>
+  <div class="cred-metrics"><div><b>12</b><span>فرع في مصر والإمارات</span></div><div><b>1,500</b><span>أوردر شهرياً في ميامي سنتر</span></div><div><b>1,200</b><span>أوردر شهرياً في رداد، السعودية</span></div><div><b>2.5 مليار جنيه</b><span>مبيعات سنوية للشركة، مش إيراد حملات</span></div></div>
+  <p class="cred-note">بشتغل جوه البزنس، حيث قرارات التسويق بتتقابل مع المخزون وفريق المبيعات وسلوك العملاء والهامش وضغط إن كل جنيه يعدّي. من هنا جاية طريقتي في النمو.</p>
+</div></div>
 
-<!-- ══════════════════════════ SKILLS ══════════════════════════ -->
-<section id="skills">
-  <div class="container">
-    <span class="section-label reveal">Core Expertise</span>
-    <h2 class="section-title reveal">Skills &amp; Proficiencies</h2>
+<div class="trust"><div class="wrap">
+  <div><span>القطاع</span>تجزئة، موبايلات وإلكترونيات</div>
+  <div><span>الأسواق</span>مصر والإمارات</div>
+  <div><span>القنوات</span>Meta · Google · TikTok · SMS</div>
+  <div><span>اللغات</span>عربي وإنجليزي</div>
+</div></div>
 
-    <div class="skills-grid">
-      <div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Growth Marketing</span><span class="skill-pct">95%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="95"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Performance Marketing</span><span class="skill-pct">93%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="93"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Meta &amp; Google Ads</span><span class="skill-pct">92%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="92"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Funnel Optimization &amp; CRO</span><span class="skill-pct">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Data Analysis</span><span class="skill-pct">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Customer Acquisition &amp; Retention</span><span class="skill-pct">88%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Team Leadership (17 members)</span><span class="skill-pct">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Revenue Strategy</span><span class="skill-pct">87%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="87"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">Consultative Sales</span><span class="skill-pct">82%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div>
-        </div>
-        <div class="skill-item reveal">
-          <div class="skill-meta"><span class="skill-name">B2C Brand Scaling</span><span class="skill-pct">91%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-pct="91"></div></div>
-        </div>
-      </div>
+<section id="services"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">الخدمات</div><h2>مشاكل التسويق مش محتاجة نشاط أكتر. محتاجة <em>قرارات أحسن</em>.</h2></div>
+    <p>معظم الشركات مشكلتها مش نقص قنوات. مشكلتها في الاتجاه، أو الأولويات، أو التنفيذ، أو معرفة اللي بيشتغل فعلاً. دي المشاكل اللي بساعد فيها.</p>
+  </div>
+
+  <div class="svc"><div class="idx">01</div>
+    <div>
+      <h3>استراتيجية النمو</h3>
+      <p class="prob"><span>امتى بتحصل</span>لما البزنس بيعمل تسويق كتير ومش عارف خطوته الجاية.</p>
+      <p class="build"><span>اللي بعمله</span>بساعد في تحديد اتجاه النمو، وأكبر الفرص، وبناء خريطة تسويق، وربط أهداف البزنس بخطة الفريق يقدر ينفذها فعلاً.</p>
+      <p class="out"><span>اللي بيرجع للبزنس</span>اتجاه تقدر تنفّذه الربع ده، وقائمة مكتوبة باللي قررت مش هتعمله.</p>
+      <p class="note-line">الاستراتيجية مش عرض تقديمي. الاستراتيجية إنك تقرر تعمل إيه، ومتعملش إيه، وليه.</p>
     </div>
+    <div class="chips"><span class="chip">اتجاه</span><span class="chip">خريطة طريق</span><span class="chip">شجرة مؤشرات</span><span class="chip">خطة 90 يوم</span></div>
+  </div>
 
-    <div class="chips-cloud reveal">
-      <span class="chip">Meta Ads</span>
-      <span class="chip">Google Ads</span>
-      <span class="chip">Instagram</span>
-      <span class="chip">Facebook</span>
-      <span class="chip">SEO</span>
-      <span class="chip">CRO</span>
-      <span class="chip">A/B Testing</span>
-      <span class="chip">KPI Management</span>
-      <span class="chip">Paid Media</span>
-      <span class="chip">Data-Driven Marketing</span>
-      <span class="chip">Full-Funnel Strategy</span>
-      <span class="chip">B2C Growth</span>
-      <span class="chip">Account Management</span>
-      <span class="chip">Pricing Strategy</span>
-      <span class="chip">Revenue Growth</span>
-      <span class="chip">GCC Markets</span>
-      <span class="chip">KSA</span>
-      <span class="chip">UAE</span>
-      <span class="chip">Kuwait</span>
-      <span class="chip">Egypt</span>
+  <div class="svc"><div class="idx">02</div>
+    <div>
+      <h3>تسويق الأداء</h3>
+      <p class="prob"><span>امتى بتحصل</span>لما الميزانية بتتصرف والبزنس مش بياخد مقابل كفاية.</p>
+      <p class="build"><span>اللي بعمله</span>بشتغل على الميديا المدفوعة وهيكل الحملات واتجاه الإبداع واستراتيجية الجمهور وقياس الأداء، عشان الإعلان يتحاسب على نتيجة بزنس مش على كليكات وانطباعات.</p>
+      <p class="note-line">أغلب البراندات بتخسر البيعة بعد الإعلان، مش فيه. وبشتري الميديا بنفسي أو بحاسب الوكالة، فمفيش حد بيحاسب نفسه.</p>
+      <p class="out"><span>اللي بيرجع للبزنس</span>صرف مربوط بأوردرات مؤكدة، وإجابة واضحة لكل قناة: بتعمل إيه، والأوردر بيكلف كام.</p>
+    </div>
+    <div class="chips"><span class="chip">ميديا مدفوعة</span><span class="chip">هيكل الحملات</span><span class="chip">اتجاه الإبداع</span><span class="chip">القياس</span></div>
+  </div>
+
+  <div class="svc"><div class="idx">03</div>
+    <div>
+      <h3>نمو التجارة الإلكترونية</h3>
+      <p class="prob"><span>امتى بتحصل</span>لما الترافيك بييجي وناس كتير بتسيب من غير ما تشتري.</p>
+      <p class="build"><span>اللي بعمله</span>النمو مش بيوقف عند الإعلان. ببص على الرحلة كلها: المنتج، والعرض، وصفحة الهبوط، وتجربة العميل، والتحويل، والاحتفاظ، عشان أعرف المبيعات بتضيع فين وإيه اللي يتحسن.</p>
+      <p class="out"><span>اللي بيرجع للبزنس</span>مبيعات أقل بتضيع بين الكليك والأوردر، وسبب واضح إن العميل يرجع تاني.</p>
+    </div>
+    <div class="chips"><span class="chip">رحلة العميل</span><span class="chip">التحويل</span><span class="chip">العرض</span><span class="chip">الاحتفاظ</span></div>
+  </div>
+
+  <div class="svc"><div class="idx">04</div>
+    <div>
+      <h3>أنظمة وفرق التسويق</h3>
+      <p class="prob"><span>امتى بتحصل</span>لما يكون عندك ناس وقنوات وحملات، ومفيش نظام رابطهم.</p>
+      <p class="build"><span>اللي بعمله</span>بساعد في تنظيم عمليات التسويق، وتحديد المسؤوليات، وبناء أنظمة تقارير، وتحديد مؤشرات، وسير عمل يخلي الفريق أشطر من غير ما البزنس يبقى معتمد على العشوائية.</p>
+      <p class="out"><span>اللي بيرجع للبزنس</span>تسويق بيمشي بإيقاع مش بإنقاذ: أصحاب ومواعيد ومجموعة أرقام واحدة.</p>
+    </div>
+    <div class="chips"><span class="chip">هيكل الفريق</span><span class="chip">مؤشرات</span><span class="chip">تقارير</span><span class="chip">سير العمل</span></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">شغل مختار</div><h2>تلات مشاكل، تلات أنظمة.</h2></div>
+    <p>كل حالة مكتوبة زي ما حصلت: المشكلة، والقرار، والنظام، ودوري، واللي اتغير، والدرس اللي طلع منها.</p>
+  </div>
+
+  <a class="work-row" href="case-white-friday.html">
+    <div class="idx">01</div>
+    <div><h3>وايت فرايداي: عرض واحد وأربع قنوات واتجاه واحد</h3><p>لما كل المنافسين بيعملوا خصم، الخصم بيبطّل ميزة. عشان كده غيّرنا العرض نفسه.</p></div>
+    <div class="meta">تجزئة · موبايلات وإلكترونيات<br>2026 · في السوق<br><span class="more">اقرا الحالة</span></div>
+  </a>
+
+  <a class="work-row" href="case-installments-became-the-offer.html">
+    <div class="idx">02</div>
+    <div><h3>فانل تقسيط شغال طول السنة، بيصرف حسب المرحلة</h3><p>كل الحملات كانت بتكلم نفس المشتري: جاهز دلوقتي. والحساب كان بيدفع عشان يوصل لناس مش جاهزة تشتري.</p></div>
+    <div class="meta">أداء · شغل دائم<br>هيكل الحساب<br><span class="more">اقرا الحالة</span></div>
+  </a>
+
+  <a class="work-row" href="case-marketing-team.html">
+    <div class="idx">03</div>
+    <div><h3>فريق تسويق بينفّذ فعلاً</h3><p>الفريق كان مشغول والناتج متأخر. المشكلة مكانت في الموهبة.</p></div>
+    <div class="meta">أنظمة تسويق<br>الفريق والتقارير<br><span class="more">اقرا الحالة</span></div>
+  </a>
+  <p class="pillars-link"><a class="inline-link" href="work.html">كل العشر حالات</a></p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">طريقة الشغل</div><h2>تشخيص، موديل، تنفيذ، توسّع.</h2></div>
+    <p>نفس الأربع خطوات كل مرة. الترتيب أهم من الأدوات.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>01</b><h4>تشخيص</h4><p>أرقام، وعرض، وفانل، ومنافسين. أسبوعين، ومن غير سلايد واحد مش بيغيّر قرار.</p></div>
+    <div class="step"><b>02</b><h4>موديل</h4><p>ميزانية، وسقف تكلفة الأوردر، وهامش الفئة. الخطة لازم تعدّي قدام الإدارة المالية.</p></div>
+    <div class="step"><b>03</b><h4>تنفيذ</h4><p>حملات، وزوايا إبداعية، وتتبع. متغير واحد في كل اختبار عشان تتعلم حاجة كل أسبوع.</p></div>
+    <div class="step"><b>04</b><h4>توسّع</h4><p>اقتل اللي بيخسر، وضاعف اللي بيكسب، واعمل تقرير شهري. وبعدها سلّم النظام لفريقك.</p></div>
+  </div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+  <div class="about-photo">
+    <picture><source type="image/webp" srcset="img/portrait-serious-640.webp 640w, img/portrait-serious-900.webp 900w" sizes="(max-width:900px) 92vw, 34vw"><img src="img/portrait-serious.jpg" alt="محمد بخيت" width="900" height="1350" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="bio">
+    <div class="label">عنّي</div>
+    <p class="pull">التسويق شكله بيختلف لما تكون <em>جوه البزنس</em>.</p>
+    <p>بقالي سنين في التسويق، بس أهم الدروس اللي غيّرت طريقة شغلي مجتش من الحملات. جت من اللي بيحصل بعد ما الحملة تنزل: عميل بيكليك ومبيشتريش، ومنتج بيتبيع والهامش يختفي، ورقم بيطلع والبزنس مش بيتحرك.</p>
+    <p>دلوقتي بدير التسويق في ميامي سنتر، سلسلة إلكترونيات بـ12 فرع، وبستشير براندات عايزة نفس الحاجة: نظام يحوّل الانتباه لمبيعات.</p>
+    <p><a class="inline-link" href="about.html">طريقة تفكيري، وطريقة شغلي</a></p>
+  </div>
+</div></section>
+
+<section id="insights"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">مقالات</div><h2>بكتب في تلات حاجات.</h2></div>
+    <p>آراء من إدارة التسويق جوه بزنس، مش تلخيص لكلام ناس تانية.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><span class="label">01</span><h4>النمو والاستراتيجية</h4><p>مش كل نمو معناه إن البزنس بيكبر صح.</p></div>
+    <div class="pillar"><span class="label">02</span><h4>تسويق الأداء</h4><p>الإعلانات مش مجرد أرقام على داشبورد.</p></div>
+    <div class="pillar"><span class="label">03</span><h4>دروس من البزنس الحقيقي</h4><p>دروس من جوه البزنس، مش من الكتب.</p></div>
+  </div>
+  <p class="pillars-link"><a class="inline-link" href="insights.html">شوف العناوين اللي ببدأ بيها</a></p>
+</div></section>
+
+<section id="contact" class="band"><div class="wrap">
+  <div>
+    <div class="label">تواصل</div>
+    <h2>مش محتاج تقرير تسويق تاني. محتاج تعرف تغيّر <em>إيه</em>.</h2>
+  </div>
+  <div>
+    <p class="band-lede">ابعتلي أرقامك، وأنا أقولك أول حاجة هبص عليها.</p>
+    <div class="cta-row">
+      <a class="btn accent" data-track="book_call" href="https://wa.me/201282599523?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9%2020%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9.">احجز مكالمة استراتيجية 20 دقيقة</a>
+      <a class="btn paper" href="index.html#how">شوف بشتغل إزاي</a>
+    </div>
+    <div class="note">تفضّل تكتب؟ <a href="https://wa.me/201282599523?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%20%D8%A3%D9%88%20%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D9%86%D9%85%D9%88." target="_blank" rel="noopener">كلّمني على واتساب</a><br>برد في خلال يوم عمل</div>
+  </div>
+</div></section>
+
+<a class="wa-fab" data-track="whatsapp_click" href="https://wa.me/201282599523?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%20%D8%A3%D9%88%20%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D9%86%D9%85%D9%88." aria-label="واتساب" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div class="foot-id">
+      <div class="foot-name">محمد بخيت</div>
+      <div class="foot-role">مستشار تسويق ونمو · Growth Strategist</div>
+      <div class="foot-loc">الإسكندرية، مصر · عربي وإنجليزي</div>
+    </div>
+    <nav class="foot-nav"><a href="work.html">الشغل</a><a href="index.html#services">الخدمات</a><a href="about.html">عنّي</a><a href="insights.html">مقالات</a><a href="index.html#contact">تواصل</a></nav>
+    <div class="foot-contact">
+      <a data-track="book_call" href="https://wa.me/201282599523?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9%2020%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9.">احجز مكالمة استراتيجية 20 دقيقة</a>
+      <a data-track="whatsapp_click" href="https://wa.me/201282599523?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A%20%D8%A3%D9%88%20%D8%AA%D8%AD%D8%AF%D9%91%D9%8A%20%D9%86%D9%85%D9%88." target="_blank" rel="noopener">واتساب</a>
+      <a data-track="email_click" href="mailto:hello@mohammadbakhet.com">إيميل</a>
+      <a href="index.html">English</a>
     </div>
   </div>
-</section>
+  <div class="foot-base"><span>© 2026 محمد بخيت · كل الحقوق محفوظة</span><span>mohammadbakhet.com</span></div>
+</div></footer>
 
-<!-- ══════════════════════════ EXPERIENCE ══════════════════════════ -->
-<section id="experience">
-  <div class="container">
-    <span class="section-label reveal">Work History</span>
-    <h2 class="section-title reveal">Professional Experience</h2>
-
-    <!-- Marquee -->
-    <div class="marquee-wrap reveal">
-      <div class="marquee-track">
-        <div class="marquee-item"><span>●</span> Miami Center Egypt</div>
-        <div class="marquee-item"><span>●</span> LADUN Perfumes KSA</div>
-        <div class="marquee-item"><span>●</span> Regional Marketing Agency GCC</div>
-        <div class="marquee-item"><span>●</span> Aqarmap.com Egypt</div>
-        <div class="marquee-item"><span>●</span> Freelance Consultant</div>
-        <div class="marquee-item"><span>●</span> KSA · UAE · Kuwait · Egypt</div>
-        <!-- duplicate for seamless loop -->
-        <div class="marquee-item"><span>●</span> Miami Center Egypt</div>
-        <div class="marquee-item"><span>●</span> LADUN Perfumes KSA</div>
-        <div class="marquee-item"><span>●</span> Regional Marketing Agency GCC</div>
-        <div class="marquee-item"><span>●</span> Aqarmap.com Egypt</div>
-        <div class="marquee-item"><span>●</span> Freelance Consultant</div>
-        <div class="marquee-item"><span>●</span> KSA · UAE · Kuwait · Egypt</div>
-      </div>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-item reveal-left">
-        <div class="timeline-card">
-          <div class="job-header">
-            <div class="job-title">Marketing Director / Growth Marketing Lead</div>
-            <div class="job-date">2020 – Present</div>
-          </div>
-          <div class="job-company">Miami Center – Egypt 🇪🇬</div>
-          <div class="job-desc">Led growth and performance marketing achieving 60% year-over-year revenue growth. Managed large-scale campaigns across Meta, Instagram, and Google reaching 100M+ monthly reach on Facebook, 40M+ on Instagram, 200M+ website impressions, and 180K+ organic visits. Led a 12-member in-house team and 5 freelancers while aligning marketing strategy with sales, pricing, and revenue goals.</div>
-          <div class="badge-chips">
-            <span class="badge indigo">60% YoY Growth</span>
-            <span class="badge pink">100M+ Reach</span>
-            <span class="badge cyan">Team of 17</span>
-            <span class="badge amber">Meta · Google</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal-left">
-        <div class="timeline-card">
-          <div class="job-header">
-            <div class="job-title">Senior Marketing Strategist</div>
-            <div class="job-date">Feb 2025 – Jul 2025</div>
-          </div>
-          <div class="job-company">LADUN Perfumes – Saudi Arabia 🇸🇦</div>
-          <div class="job-desc">Led full-funnel growth strategy for a B2C luxury fragrance brand in the Saudi market, optimizing acquisition, offers, and pricing using data-driven insights to scale performance in a competitive luxury environment.</div>
-          <div class="badge-chips">
-            <span class="badge indigo">Full-Funnel</span>
-            <span class="badge pink">B2C Saudi</span>
-            <span class="badge cyan">Pricing Optimization</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal-left">
-        <div class="timeline-card">
-          <div class="job-header">
-            <div class="job-title">Senior Digital Marketing Specialist</div>
-            <div class="job-date">2024 – 2025</div>
-          </div>
-          <div class="job-company">Regional Marketing Agency – GCC 🌍</div>
-          <div class="job-desc">Executed performance marketing strategies for clients across KSA, UAE, and Kuwait, managing Meta and Google Ads with a strong focus on growth KPIs and scalability across diverse regional markets.</div>
-          <div class="badge-chips">
-            <span class="badge indigo">KSA · UAE · Kuwait</span>
-            <span class="badge pink">Meta Ads</span>
-            <span class="badge cyan">Google Ads</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal-left">
-        <div class="timeline-card">
-          <div class="job-header">
-            <div class="job-title">Sales &amp; Marketing Consultant</div>
-            <div class="job-date">2018 – 2019</div>
-          </div>
-          <div class="job-company">Aqarmap.com – Egypt 🇪🇬</div>
-          <div class="job-desc">Increased revenue by 40% through consultative sales and upselling strategies. Managed 80+ key accounts and expanded sales volume by onboarding 120 new accounts in Alexandria.</div>
-          <div class="badge-chips">
-            <span class="badge amber">40% Revenue↑</span>
-            <span class="badge indigo">80+ Accounts</span>
-            <span class="badge pink">120 New Clients</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal-left">
-        <div class="timeline-card">
-          <div class="job-header">
-            <div class="job-title">Growth &amp; Performance Marketing Consultant</div>
-            <div class="job-date">2017 – Present</div>
-          </div>
-          <div class="job-company">Freelance 🌐</div>
-          <div class="job-desc">Supported SMEs and B2C brands with growth-focused marketing strategies, paid media execution, funnel optimization, and performance consulting across various industries and markets.</div>
-          <div class="badge-chips">
-            <span class="badge cyan">SME Growth</span>
-            <span class="badge indigo">Paid Media</span>
-            <span class="badge pink">Consulting</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════ PROJECTS ══════════════════════════ -->
-<section id="projects">
-  <div class="container">
-    <span class="section-label reveal">Portfolio</span>
-    <h2 class="section-title reveal">Key Projects &amp; Campaigns</h2>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-emoji">📈</div>
-        <div class="project-name">Miami Center Growth Engine</div>
-        <div class="project-desc">Engineered a full-stack growth system that delivered 60% YoY revenue growth through multi-channel paid media, funnel optimization, and team-led content at massive scale.</div>
-        <div class="project-tags">
-          <span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag">CRO</span><span class="tag">Instagram</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-emoji">🌟</div>
-        <div class="project-name">100M+ Reach Campaign</div>
-        <div class="project-desc">Designed and executed campaigns achieving 100M+ monthly Facebook reach, 40M+ Instagram reach, and 200M+ website impressions for Egypt's leading education center.</div>
-        <div class="project-tags">
-          <span class="tag">Facebook</span><span class="tag">Instagram</span><span class="tag">Content Strategy</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-emoji">🇸🇦</div>
-        <div class="project-name">LADUN Perfumes KSA Scale</div>
-        <div class="project-desc">Developed full-funnel acquisition strategy for a luxury B2C fragrance brand in the Saudi market — including pricing optimization, offer design, and paid media scaling.</div>
-        <div class="project-tags">
-          <span class="tag">Full-Funnel</span><span class="tag">B2C</span><span class="tag">Pricing</span><span class="tag">KSA</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-emoji">🌍</div>
-        <div class="project-name">GCC Multi-Market Campaigns</div>
-        <div class="project-desc">Executed performance marketing strategies simultaneously across KSA, UAE, and Kuwait for a regional agency, tailoring messaging and bids to each market's unique dynamics.</div>
-        <div class="project-tags">
-          <span class="tag">KSA</span><span class="tag">UAE</span><span class="tag">Kuwait</span><span class="tag">Meta</span><span class="tag">Google</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-emoji">🏠</div>
-        <div class="project-name">Aqarmap Revenue Expansion</div>
-        <div class="project-desc">Grew revenue by 40% in one year through consultative selling, upselling existing accounts, and rapidly onboarding 120 new accounts across the Alexandria region.</div>
-        <div class="project-tags">
-          <span class="tag">Sales Growth</span><span class="tag">Account Management</span><span class="tag">PropTech</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-emoji">🚀</div>
-        <div class="project-name">SME Growth Consulting</div>
-        <div class="project-desc">Ongoing freelance engagements helping SMEs and B2C brands build growth engines — from paid media setup and funnel architecture to performance reporting and optimization cycles.</div>
-        <div class="project-tags">
-          <span class="tag">Consulting</span><span class="tag">Paid Media</span><span class="tag">Funnel Design</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════ EDUCATION & LANGUAGES ══════════════════════════ -->
-<section id="education">
-  <div class="container">
-    <span class="section-label reveal">Background</span>
-    <h2 class="section-title reveal">Education &amp; Languages</h2>
-    <div class="edu-lang-grid">
-      <div>
-        <div class="edu-card reveal-left">
-          <div class="edu-icon">🎓</div>
-          <div class="edu-degree">Bachelor of Business Administration</div>
-          <div class="edu-inst">Major in Marketing</div>
-          <div style="margin-top:.5rem;color:var(--muted);font-size:.82rem;">Alexandria University · Alexandria, Egypt</div>
-        </div>
-      </div>
-      <div>
-        <div class="section-label reveal" style="margin-bottom:1rem;">Languages</div>
-        <div class="lang-badges reveal-right">
-          <div class="lang-badge">
-            <div>
-              <div class="lang-name">🇪🇬 Arabic</div>
-              <div style="font-size:.75rem;color:var(--muted);">Mother tongue</div>
-            </div>
-            <span class="lang-level native">Native</span>
-          </div>
-          <div class="lang-badge">
-            <div>
-              <div class="lang-name">🇬🇧 English</div>
-              <div style="font-size:.75rem;color:var(--muted);">Business fluent</div>
-            </div>
-            <span class="lang-level professional">Professional</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════ CONTACT ══════════════════════════ -->
-<section id="contact">
-  <div class="container">
-    <span class="section-label reveal">Let's Connect</span>
-    <h2 class="section-title reveal">Get In Touch</h2>
-    <div class="contact-grid">
-      <div class="contact-cards">
-        <div class="contact-card reveal-left">
-          <div class="contact-icon pink-bg">✉️</div>
-          <div>
-            <div class="contact-label">Email</div>
-            <div class="contact-value">mohammadadelbakhet@gmail.com</div>
-          </div>
-        </div>
-        <div class="contact-card reveal-left">
-          <div class="contact-icon cyan-bg">📱</div>
-          <div>
-            <div class="contact-label">Phone</div>
-            <div class="contact-value">+20 128 259 9523</div>
-          </div>
-        </div>
-        <div class="contact-card reveal-left">
-          <div class="contact-icon amber-bg">📍</div>
-          <div>
-            <div class="contact-label">Location</div>
-            <div class="contact-value">Alexandria, Egypt</div>
-          </div>
-        </div>
-        <div class="contact-card reveal-left">
-          <div class="contact-icon indigo-bg">🟢</div>
-          <div>
-            <div class="contact-label">Availability</div>
-            <div class="contact-value">Open to roles &amp; consulting</div>
-          </div>
-        </div>
-      </div>
-      <div class="contact-avatar-wrap reveal-right">
-        <div class="ripple"></div>
-        <div class="ripple"></div>
-        <div class="ripple"></div>
-        <div class="avatar-circle">MB</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>Crafted with passion · Mohammad Bakhet · Growth Marketing Lead · Alexandria, Egypt</p>
-</footer>
-
-<!-- ══════════════════════════ JS ══════════════════════════ -->
 <script>
-/* ─── LOADER ─────────────────────── */
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.getElementById('loader').classList.add('hidden');
-  },2200);
-});
-
-/* ─── CURSOR ─────────────────────── */
-const dot=document.getElementById('cursor-dot');
-const ring=document.getElementById('cursor-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-(function animate(){
-  dot.style.left=mx+'px';dot.style.top=my+'px';
-  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
-  ring.style.left=rx+'px';ring.style.top=ry+'px';
-  requestAnimationFrame(animate);
-})();
-document.querySelectorAll('a,button,.btn-primary,.btn-outline,.chip,.project-card,.timeline-card,.contact-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{ring.style.width='56px';ring.style.height='56px';ring.style.borderColor='rgba(236,72,153,0.7)';});
-  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(6,182,212,0.6)';});
-});
-
-/* ─── PARTICLES ─────────────────── */
-const canvas=document.getElementById('particle-canvas');
-const ctx=canvas.getContext('2d');
-let W,H,particles=[];
-const COLORS=['#4f46e5','#ec4899','#06b6d4','#f59e0b'];
-function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
-resize();window.addEventListener('resize',resize);
-class Particle{
-  constructor(){this.reset();}
-  reset(){
-    this.x=Math.random()*W;
-    this.y=Math.random()*H;
-    this.vx=(Math.random()-.5)*.4;
-    this.vy=(Math.random()-.5)*.4;
-    this.r=Math.random()*2+1;
-    this.color=COLORS[Math.floor(Math.random()*COLORS.length)];
-    this.alpha=Math.random()*.5+.2;
-  }
-  update(){
-    this.x+=this.vx;this.y+=this.vy;
-    if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();
-  }
-  draw(){
-    ctx.beginPath();
-    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    ctx.fillStyle=this.color;
-    ctx.globalAlpha=this.alpha;
-    ctx.fill();
-    ctx.globalAlpha=1;
-  }
-}
-for(let i=0;i<90;i++)particles.push(new Particle());
-function drawLines(){
-  for(let i=0;i<particles.length;i++){
-    for(let j=i+1;j<particles.length;j++){
-      const dx=particles[i].x-particles[j].x;
-      const dy=particles[i].y-particles[j].y;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<140){
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x,particles[i].y);
-        ctx.lineTo(particles[j].x,particles[j].y);
-        const alpha=(1-dist/140)*0.15;
-        ctx.strokeStyle=particles[i].color;
-        ctx.globalAlpha=alpha;
-        ctx.lineWidth=1;
-        ctx.stroke();
-        ctx.globalAlpha=1;
-      }
-    }
-  }
-}
-(function loop(){
-  ctx.clearRect(0,0,W,H);
-  particles.forEach(p=>{p.update();p.draw();});
-  drawLines();
-  requestAnimationFrame(loop);
-})();
-
-/* ─── INTERSECTION OBSERVER (reveal) ─── */
-const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
-const revealObs=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active');});
-},{threshold:.12});
-revealEls.forEach(el=>revealObs.observe(el));
-
-/* ─── SKILL BARS ─────────────────── */
-const fills=document.querySelectorAll('.skill-fill');
-const skillObs=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const pct=e.target.getAttribute('data-pct');
-      e.target.style.width=pct+'%';
-      setTimeout(()=>e.target.classList.add('animated'),1000);
-      skillObs.unobserve(e.target);
-    }
+window.dataLayer = window.dataLayer || [];
+function mtTrack(name, params) { window.dataLayer.push(Object.assign({event: name}, params || {})); }
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('[data-track]') : null;
+  if (!a) return;
+  mtTrack(a.getAttribute('data-track'), {
+    link_url: a.href,
+    link_text: (a.textContent || '').trim().slice(0, 60),
+    page_language: document.documentElement.lang
   });
-},{threshold:.5});
-fills.forEach(f=>skillObs.observe(f));
-
-/* ─── NAVBAR TOGGLE (mobile) ──────── */
-document.getElementById('nav-toggle').addEventListener('click',()=>{
-  document.getElementById('nav-links').classList.toggle('open');
 });
-document.querySelectorAll('#nav-links a').forEach(a=>{
-  a.addEventListener('click',()=>document.getElementById('nav-links').classList.remove('open'));
-});
+var mtMarks = [25, 50, 75, 100], mtSeen = {};
+window.addEventListener('scroll', function () {
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  if (h <= 0) return;
+  var p = Math.round((window.scrollY / h) * 100);
+  mtMarks.forEach(function (m) { if (p >= m && !mtSeen[m]) { mtSeen[m] = 1; mtTrack('scroll_depth', { percent: m }); } });
+}, { passive: true });
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { mtTrack('case_view', { case_id: en.target.getAttribute('data-case') }); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-case]').forEach(function (el) { io.observe(el); });
+}
 </script>
+
 </body>
 </html>
