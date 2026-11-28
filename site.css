@@ -426,3 +426,6 @@ html[dir="rtl"] .cred-alt{line-height:1.75}
 html[dir="rtl"] .prevnext a,html[dir="rtl"] .prevnext a span{font-family:"Noto Kufi Arabic","Noto Sans Arabic",var(--sans);letter-spacing:0}
 html[dir="rtl"] .prevnext a.next{text-align:left}
 @media(max-width:700px){.prevnext{grid-template-columns:1fr;gap:22px}.prevnext a.next{text-align:inherit}}
+
+.foot-privacy{font-size:12px;line-height:1.7;color:#8a8578;margin:16px 0 0;max-width:64ch}
+.foot-privacy a{color:inherit;text-decoration:underline}
