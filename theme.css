@@ -249,7 +249,8 @@ div.wrap:has(>a.feat)>.sec-head{grid-column:1/-1}
 .kv dt{color:var(--ink3);font-weight:700}
 .prevnext{border-top:2px solid var(--ink)}
 .prevnext a span{color:#111;background:var(--yellow);border:2px solid var(--ink);
-  display:inline-block;padding:2px 8px;font-weight:900;letter-spacing:0;text-transform:none}
+  display:block;width:fit-content;padding:2px 8px;font-weight:900;letter-spacing:0;text-transform:none}
+.prevnext a.next span{margin-inline-start:auto}
 .title-list li{border-bottom:1px solid var(--line)}
 .title-list li:first-child{border-top:2px solid var(--ink)}
 .pillar-block{border-top:2px solid var(--ink)}
