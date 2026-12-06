@@ -363,3 +363,4 @@ html[dir="rtl"] .band h2 em,html[dir="rtl"] h2 em{letter-spacing:0}
   html[dir="rtl"] .work-row h3,html[dir="rtl"] .svc h3{font-size:21px}
   html[dir="rtl"] .cred-metrics b{font-size:22px;line-height:1.6}
 }
+p.art-meta{font-weight:700}
