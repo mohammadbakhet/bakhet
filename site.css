@@ -405,7 +405,8 @@ html[dir="rtl"] .about-block p.ask{font-family:"Noto Kufi Arabic","Noto Sans Ara
   .nav-right{gap:12px}
   .nav-right > nav{display:contents}
   .nav-right > .btn{display:none}
-  .nav-links .cta-item{display:flex}
+  .nav-links li{display:block}
+  .nav-links .cta-item{display:block}
   .nav-links .panel-cta{display:block;margin-top:16px;text-align:center;padding:14px 18px;font-size:13.5px;border-bottom:0;background:var(--ink);color:var(--paper)}
   .menu-btn{display:inline-flex;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none;order:3}
   .nav-links{display:none;position:absolute;top:64px;inset-inline:0;background:var(--paper);
