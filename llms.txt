@@ -1,0 +1,54 @@
+# Mohammad Bakhet — Growth Marketing Consultant, Egypt & GCC
+
+> محمد بخيت، مستشار تسويق ونمو في مصر والخليج.
+>
+> Mohammad Bakhet is a growth marketing consultant and growth strategist. He connects marketing, sales and operations into one growth system, from inside a real multi-branch retail business in Egypt and the Gulf. This site holds his services, case studies from inside a real retail business, and Arabic articles on retail, mobile-shop and e-commerce marketing. Arabic is the primary language at the site root; the main pages also exist in English under /en/.
+
+Base URL: https://mohammadbakhet.com/
+
+## Main pages
+
+- [الرئيسية | Home](https://mohammadbakhet.com/): positioning, services and booking a 20-minute strategy call.
+- [عنّي | About](https://mohammadbakhet.com/about.html): what running marketing inside a real retail business taught him.
+- [الشغل | Work](https://mohammadbakhet.com/work.html): index of all case studies.
+- [مقالات | Insights](https://mohammadbakhet.com/insights.html): articles on growth strategy, performance marketing and retail marketing.
+
+## Case studies
+
+- [التجارة الإلكترونية: القياس قبل التوسّع](https://mohammadbakhet.com/case-ecommerce-measurement.html): fixing e-commerce measurement before scaling traffic.
+- [التسويق في مصر والإمارات](https://mohammadbakhet.com/case-egypt-and-uae-markets.html): marketing across two markets without treating them as one.
+- [من تقارير تسويق لنظام بيانات نمو](https://mohammadbakhet.com/case-growth-data-system.html): from marketing reports to a growth data system.
+- [النمو من جوه بزنس حقيقي](https://mohammadbakhet.com/case-growth-inside-a-real-business.html): growth when marketing is not the whole problem.
+- [التقسيط بقى هو العرض](https://mohammadbakhet.com/case-installments-became-the-offer.html): installments as the offer, not a payment detail.
+- [بناء وإدارة فريق تسويق](https://mohammadbakhet.com/case-marketing-team.html): building a marketing team as a system.
+- [Motorola: من وصول الإعلان لزخم مبيعات](https://mohammadbakhet.com/case-motorola-campaign.html): turning campaign reach into sales momentum.
+- [رداد: إعلانات مدفوعة في السعودية](https://mohammadbakhet.com/case-raddad-saudi-paid-ads.html): Saudi paid ads on Meta and Snapchat, with the limits of reading the numbers.
+- [Samsung: بناء حملة 360°](https://mohammadbakhet.com/case-samsung-360-campaign.html): one product, many touchpoints, one campaign direction.
+- [السعودية: تخطيط حملة أداء](https://mohammadbakhet.com/case-saudi-performance-planning.html): performance campaign planning for the GCC market.
+- [وايت فرايداي: عرض واحد، أربع قنوات](https://mohammadbakhet.com/case-white-friday.html): offer architecture when every competitor discounts.
+
+## Articles (Arabic)
+
+- [تسويق محل موبايلات: الخطة الكاملة](https://mohammadbakhet.com/mobile-shop-marketing-complete-plan.html): a step-by-step mobile-shop marketing plan, offers, Meta ads, WhatsApp, Google Maps, installments, 30-day plan.
+- [الجمهور المستهدف لمحل موبايلات](https://mohammadbakhet.com/mobile-shop-target-audience.html): choosing the target segment for a mobile shop.
+- [تسويق محلات الأجهزة المنزلية](https://mohammadbakhet.com/appliances-shop-marketing.html): marketing an appliances shop, offer and installment as a sales tool.
+- [تسويق محلات الإكسسوارات](https://mohammadbakhet.com/accessories-shop-marketing.html): marketing accessories in a phone shop, categories, shelf, cashier, numbers to calculate.
+- [تسويق محلات الكمبيوتر واللابتوب](https://mohammadbakhet.com/computers-shop-marketing.html): warranty, setup, installments and service as the differentiators.
+- [التقسيط بيزوّد مبيعاتك ولا بياكل أرباحك؟](https://mohammadbakhet.com/installments-merchant-guide.html): a merchant guide to net margin after installments.
+- [اعلانات الموبايلات: إزاي تجيب زبون يدخل المحل](https://mohammadbakhet.com/mobile-ads-facebook-instagram.html): campaign objective, audience and creative for a mobile shop.
+- [إزاي تعرف إن الإعلان جاب زبون فعلاً](https://mohammadbakhet.com/retail-ad-measurement.html): measuring ad results in a shop without paid tools.
+
+## English
+
+- [Home](https://mohammadbakhet.com/en/): retail and e-commerce marketing consultant.
+- [About](https://mohammadbakhet.com/en/about.html)
+- [Work](https://mohammadbakhet.com/en/work.html)
+- [Insights](https://mohammadbakhet.com/en/insights.html)
+- Case studies: the same slugs as above under https://mohammadbakhet.com/en/.
+
+## Contact
+
+- Email: hello@mohammadbakhet.com
+- WhatsApp: https://wa.me/201282599523
+- Book a 20-minute strategy call: https://wa.me/201282599523
+- Based in Alexandria, Egypt. Works in Arabic and English.
