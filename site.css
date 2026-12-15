@@ -21,6 +21,8 @@ a{color:inherit;text-decoration:none}
 .mono{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
 .brand span{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.nav-links li,.foot-nav li{display:flex}
+.nav-links .cta-item{display:none}
 .nav-links a{font-size:13.5px;color:var(--ink2)}
 .menu-btn{display:none}
 .nav-links a:hover{color:var(--ink)}
@@ -402,6 +404,7 @@ html[dir="rtl"] .about-block p.ask{font-family:"Noto Kufi Arabic","Noto Sans Ara
   .nav-right{gap:12px}
   .nav-right > nav{display:contents}
   .nav-right > .btn{display:none}
+  .nav-links .cta-item{display:flex}
   .nav-links .panel-cta{display:block;margin-top:16px;text-align:center;padding:14px 18px;font-size:13.5px;border-bottom:0;background:var(--ink);color:var(--paper)}
   .menu-btn{display:inline-flex;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none;order:3}
   .nav-links{display:none;position:absolute;top:64px;inset-inline:0;background:var(--paper);
