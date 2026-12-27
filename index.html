@@ -47,7 +47,20 @@
 }</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S3LVCEV3DZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-S3LVCEV3DZ");</script>
-</head>
+<style id="motion-preview">
+.motion .reveal{opacity:0;transform:translateY(14px)}
+.motion .reveal.in{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+.motion .svc,.motion .work-row,.motion .step,.motion .prob,.motion .out,.motion .pillar,.motion .build,.motion .more,.motion .btn,.motion .chip{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.motion .svc:hover,.motion .work-row:hover,.motion .step:hover,.motion .prob:hover,.motion .out:hover,.motion .pillar:hover,.motion .build:hover,.motion .more:hover{transform:translateY(-3px)}
+.motion .btn:hover{transform:translateY(-2px)}
+.motion .btn:active,.motion .svc:active,.motion .work-row:active{transform:translateY(0) scale(.995)}
+.motion .inline-link{transition:opacity .18s ease}
+.motion .inline-link:hover{opacity:.72}
+@media (prefers-reduced-motion: reduce){
+.motion .reveal,.motion .reveal.in{opacity:1!important;transform:none!important;transition:none!important}
+.motion .svc,.motion .work-row,.motion .step,.motion .prob,.motion .out,.motion .pillar,.motion .build,.motion .more,.motion .btn,.motion .chip,.motion .inline-link{transition:none!important;transform:none!important}
+}
+</style></head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><span class="mono">MB</span><span>محمد بخيت</span></a>
@@ -276,5 +289,26 @@ if ('IntersectionObserver' in window) {
 }
 </script>
 
-</body>
+<script id="motion-preview-js">
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)){return;}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+  d.classList.add('motion');
+  var sel='section:not(.hero) .sec-head,section:not(.hero) .svc,section:not(.hero) .work-row,section:not(.hero) .step,section:not(.hero) .prob,section:not(.hero) .out,section:not(.hero) .pillar,section:not(.hero) .build,section:not(.hero) .more,section:not(.hero) .pull,section:not(.hero) .cta-row';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel));
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      var e=entries[i];
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    }
+  },{rootMargin:'0px 0px -6% 0px',threshold:0.05});
+  for(var j=0;j<els.length;j++){
+    var el=els[j];
+    el.classList.add('reveal');
+    el.style.transitionDelay=((j%3)*45)+'ms';
+    io.observe(el);
+  }
+})();
+</script></body>
 </html>
